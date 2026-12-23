@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  web/index.html
+  Entry point for the React web application.
+  Mounts the React app to the #root element via main.tsx.
+-->
+<html lang="en">
+  <head>
+    <!-- Character Encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- DNS Prefetch & Preconnect for Performance -->
+    <link rel="dns-prefetch" href="//api.example.com" />
+    <link rel="preconnect" href="//api.example.com" crossorigin />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+
+    <!-- Viewport Configuration for Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page Title (SEO & Browser Tab) -->
+    <title>WasRef-Ionic</title>
+
+    <!-- SEO: Page Description -->
+    <meta name="description" content="WasRef business management app built with Ionic React and Capacitor." />
+
+    <!-- Security: Content Security Policy (adjust based on your needs) -->
+    <!-- Google Maps JS API hosts added: maps.googleapis.com (scripts), maps.gstatic.com (scripts/styles/images), fonts.googleapis.com (styles), fonts.gstatic.com (fonts). img-src/connect-src already allow https:. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://maps.gstatic.com https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' http://localhost:* https:;">
+
+    <!-- Security: XSS Protection -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+    <!-- Mobile Browser Theme Color -->
+    <!-- Matches --color-sidebar in src/index.css and Capacitor system bars. -->
+    <meta name="theme-color" content="#082A78" />
+
+    <!-- PWA: Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- PWA: Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- PWA: Mobile Web App Capable -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="WasRef-Ionic" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="WasRef-Ionic" />
+    <meta property="og:description" content="WasRef business management app built with Ionic React and Capacitor." />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="WasRef-Ionic" />
+    <meta name="twitter:description" content="WasRef business management app built with Ionic React and Capacitor." />
+  </head>
+  <body>
+    <!-- Root element where React application mounts -->
+    <div id="root">
+      <!-- Fallback content for users with JavaScript disabled -->
+      <noscript>
+        <div style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+          font-family: system-ui, -apple-system, sans-serif;
+          text-align: center;
+          padding: 20px;
+          background-color: #f5f5f5;
+        ">
+          <h1 style="color: #333; margin-bottom: 16px;">JavaScript Required</h1>
+          <p style="color: #666; max-width: 400px;">
+            This application requires JavaScript to function properly. Please enable JavaScript in your browser settings and refresh the page.
+          </p>
+        </div>
+      </noscript>
+    </div>
+
+    <!-- Main application entry point -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

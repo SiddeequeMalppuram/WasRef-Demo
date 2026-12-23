@@ -1,0 +1,480 @@
+/**
+ * Global Tailwind v4 styles and Ionic overrides.
+ *
+ * Hierarchy:
+ *   Theme tokens → Ionic controls → shared component helpers
+ *   App structure → feature shells → WebView compatibility → utilities
+ */
+
+/* -------------------------------------------------------------------------------
+   -- Imports ---------------------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------------
+   -- Theme tokens (@theme) -------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+@theme {
+  /* Semantic app tokens. */
+  /* Inter font */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  /* Background */
+  --color-background: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-popover: #FFFFFF;
+
+  /* Primary */
+  --color-primary: #7C8CF8;
+  --color-primary-hover: #6366F1;
+  --color-primary-foreground: #FFFFFF;
+
+  /* Accent */
+  --color-secondary: #A7F3D0;
+  --color-secondary-foreground: #1F2937;
+  --color-accent: #FBCFE8;
+  --color-accent-foreground: #1F2937;
+
+  /* Text */
+  --color-foreground: #1F2937;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #6B7280;
+  --color-card-foreground: #1F2937;
+  --color-popover-foreground: #1F2937;
+
+  /* Borders */
+  --color-border: #E5E7EB;
+  --color-input: #E5E7EB;
+  --color-ring: #7C8CF8;
+
+  /* Status */
+  --color-success: #22C55E;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FEF3C7;
+  --color-destructive: #EF4444;
+  --color-destructive-bg: #FEE2E2;
+  --color-destructive-foreground: #FFFFFF;
+
+  /* Keep browser theme and native status/splash bars in sync. */
+  --color-sidebar: #082a78;
+  --color-sidebar-foreground: #FFFFFF;
+  --color-sidebar-accent: #2A63E0;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+@theme {
+  /* Explicit palette values preserve the app's selected utility colors. */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-950: #172554;
+  --color-green-100: #dcfce7;
+  --color-green-300: #86efac;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-red-600: #dc2626;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Hex tints keep mobile sheets opaque in older WebViews. */
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-900: #78350f;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+  --color-sky-900: #0c4a6e;
+  --color-rose-50: #fff1f2;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --color-cyan-700: #0e7490;
+  --color-purple-700: #7e22ce;
+  --color-fuchsia-600: #c026d3;
+  --color-fuchsia-900: #701a75;
+  --color-yellow-50: #fefce8;
+  --color-yellow-200: #fef08a;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-950: #422006;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-500: #ef4444;
+  --color-red-700: #b91c1c;
+  --color-red-950: #450a0a;
+  --color-green-50: #f0fdf4;
+  --color-green-200: #bbf7d0;
+  --color-green-500: #22c55e;
+  --color-green-950: #052e16;
+  --color-blue-400: #60a5fa;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+}
+
+/* -------------------------------------------------------------------------------
+   -- WebView compatibility: legacy palette --------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Tailwind emits these used palette steps in OKLCH; older WebViews need hex values. */
+@supports not (color: oklch(0.5 0.1 0)) {
+  :root {
+    --color-amber-800: #973c00;
+    --color-emerald-800: #006045;
+    --color-fuchsia-700: #a800b7;
+    --color-green-800: #016630;
+    --color-indigo-300: #a3b3ff;
+    --color-indigo-400: #7c86ff;
+    --color-indigo-800: #372aac;
+    --color-mist-300: #d0d6d8;
+    --color-red-300: #ffa2a2;
+    --color-sky-800: #00598a;
+    --color-violet-800: #5d0ec0;
+  }
+}
+
+/* -------------------------------------------------------------------------------
+   -- Root: app font + Ionic colour bridge ----------------------------------------
+   ------------------------------------------------------------------------------- */
+
+:root {
+  /* App font inherited by Ionic components. */
+  font-family: var(--font-sans);
+  --ion-font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Keep these layout offsets aligned with the Work Orders shell chrome. */
+  --work-orders-shell-offset: 5.5rem;
+  --work-orders-shell-bleed-offset: 4.5rem;
+
+  /* Match Ionic semantic colors to the app theme; keep dependent RGB/shade/tint values in sync. */
+  --ion-color-primary: var(--color-primary);
+  --ion-color-primary-rgb: 124, 140, 248;
+  --ion-color-primary-contrast: var(--color-primary-foreground);
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6d7ad9;
+  --ion-color-primary-tint: #8997f9;
+
+  /* Secondary */
+  --ion-color-secondary: var(--color-secondary);
+  --ion-color-secondary-rgb: 167, 243, 208;
+  --ion-color-secondary-contrast: var(--color-secondary-foreground);
+  --ion-color-secondary-contrast-rgb: 31, 41, 55;
+  --ion-color-secondary-shade: #93d6b7;
+  --ion-color-secondary-tint: #b0f4d5;
+
+  /* Danger */
+  --ion-color-danger: var(--color-destructive);
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: var(--color-destructive-foreground);
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  /* Page and text */
+  --ion-background-color: var(--color-background);
+  --ion-text-color: var(--color-foreground);
+}
+
+/* -------------------------------------------------------------------------------
+   -- Ionic controls --------------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Icon-only toolbar and header buttons. */
+.ionic-icon-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  min-width: 1.5rem;
+}
+
+/* Standard Ionic input padding. */
+ion-input.ionic-input {
+  --padding-start: 0.25rem;
+  --padding-end: 0.25rem;
+  --padding-top: 0.25rem;
+  --padding-bottom: 0.25rem;
+}
+
+/* Opt-in compact input; repeated classes override Ionic's 44px minimum. */
+ion-input.ionic-input.ionic-input-compact {
+  --padding-start: 0.25rem;
+  --padding-end: 0.25rem;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  min-height: 2rem;
+}
+
+/* Unlayered styles override Ionic normalize on native selects. */
+.dialer-filter-select,
+.customer-group-select {
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--color-input);
+  border-radius: var(--radius-md);
+}
+
+.dialer-filter-select {
+  padding: 0 0.1rem;
+}
+
+/* Apply font and alignment to Ionic controls' shadow-DOM inputs. */
+ion-input.ionic-input::part(native),
+ion-textarea.ionic-textarea::part(native) {
+  font: inherit;
+  text-align: inherit;
+}
+
+/* Standard Ionic textarea padding. */
+ion-textarea.ionic-textarea {
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  --padding-top: 0.5rem;
+  --padding-bottom: 0.5rem;
+}
+
+/* -------------------------------------------------------------------------------
+   -- Shared component helpers ----------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* RTL ellipsis keeps trailing digits visible; wrap phone numbers in dir="ltr". */
+.phone-number-tail {
+  direction: rtl;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* These unlayered classes restore button padding and radius reset by Ionic normalize. */
+.work-order-chip-rounded {
+  border-radius: var(--radius-md);
+}
+
+.work-order-chip-padded {
+  padding: 0.25rem;
+}
+
+/* -------------------------------------------------------------------------------
+   -- App structure and routes ----------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Full-bleed canvas with a narrow-screen minimum. */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Full-height mount point. */
+#root {
+  width: 100%;
+  /* Use vh for older WebViews. */
+  height: 100vh;
+}
+
+/* Routed page background. */
+.ionic-route-page {
+  background: var(--color-background);
+}
+
+/* Routed page scroll container. */
+.ionic-route-body {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/* Keep login content clear of the Android navigation bar. */
+.ionic-route-login {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* -------------------------------------------------------------------------------
+   -- Switchboard chrome ----------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Switchboard background. */
+.switchboard-ion-content {
+  --background: var(--color-sidebar);
+}
+
+/* Let the navigation list fill the available height. */
+.switchboard-ion-content::part(scroll) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rail geometry is emitted per shell; only shared colours live here. */
+
+/* Switchboard menu background. */
+ion-menu#switchboard-menu {
+  --background: var(--color-sidebar);
+}
+
+/* Unlayered tile fill overrides Ionic's anchor background reset. */
+.switchboard-rail-tile {
+  background-color: var(--color-sidebar-accent);
+}
+
+/* Hover wash for older WebViews. */
+.switchboard-rail-tile:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+/* -------------------------------------------------------------------------------
+   -- Safe-area helpers -----------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Capacitor safe-area helpers. */
+
+/* Status bar and camera cut-out. */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Android navigation bar and gesture area. */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Landscape side notches. */
+.safe-area-horizontal {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* -------------------------------------------------------------------------------
+   -- Work Orders shell -----------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* Mobile Work Orders shell; vh fallback supports older WebViews. */
+.work-orders-shell {
+  height: calc(100vh - var(--work-orders-shell-offset));
+}
+
+/* Use dynamic viewport height where supported. */
+@supports (height: 100dvh) {
+  .work-orders-shell {
+    height: calc(100dvh - var(--work-orders-shell-offset));
+  }
+}
+
+/* Full-bleed shell accounts for the cancelled route padding. */
+.work-orders-shell-bleed {
+  height: calc(100vh - var(--work-orders-shell-bleed-offset));
+}
+
+/* Use dynamic viewport height where supported. */
+@supports (height: 100dvh) {
+  .work-orders-shell-bleed {
+    height: calc(100dvh - var(--work-orders-shell-bleed-offset));
+  }
+}
+
+/* -------------------------------------------------------------------------------
+   -- Scrollbars ------------------------------------------------------------------
+   ------------------------------------------------------------------------------- */
+
+/* WebKit scrollbar. */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--color-gray-200);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-500);
+}
+
+/* Firefox scrollbar. */
+.scrollbar-thin {
+  scrollbar-width: auto;
+  scrollbar-color: var(--color-gray-400) var(--color-gray-200);
+}

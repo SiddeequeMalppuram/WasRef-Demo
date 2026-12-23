@@ -1,0 +1,57 @@
+# Cloudflare / Wrangler
+.wrangler/
+
+# Root SQLite WAL artifacts (should live in apps/api/data/)
+/auth
+/auth-wal
+
+# Root-level agent-installed tooling (openspec). The WasRef project manifest
+# lives in apps/ and apps/web/; these root files are NOT part of the project.
+# Anchored to repo root so apps/ and apps/web/ manifests stay tracked.
+/package.json
+/pnpm-lock.yaml
+/node_modules/
+
+# AI agent tooling footprint — local agent state, not project artifacts.
+.claude/
+.continue/
+.kilo/
+.kilocode/
+.MCP-Servers/
+.omo/
+.playwright-mcp/
+/scratch/
+.roo/
+
+# graphify knowledge-graph outputs (removed from project; ignore if ever regenerated)
+graphify-out/
+apps/graphify-out/
+_opencode/graph/
+
+# Python / linter caches
+.ruff_cache/
+node_modules
+node_modules
+
+# Vitest reports and artifacts
+.vitest/
+
+# Runtime logs and artifacts
+Logs/
+apps/api/data/
+apps/tsconfig.tsbuildinfo
+*.log
+/auth
+/auth-wal
+page-check.png
+untitled.txt
+
+# IDE / Gradle / build caches (generated — do not commit)
+.idea/
+.gradle/
+build/
+out/
+*.iml
+*.hprof
+local.properties
+.artifacts/
